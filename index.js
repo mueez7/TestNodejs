@@ -1,25 +1,26 @@
 const http = require('http')
 const fs = require('fs')
-const PORT = 3000
+const path = require('path')
+const PORT = process.env.PORT || 3000
 
 const server = http.createServer((req, res) => {
     const { method, url } = req
 
     if (url === '/home') {
         res.writeHead(200, { 'Content-Type': 'text/html' })
-        res.write(fs.readFileSync('public/home.html'))
+        res.write(fs.readFileSync(path.join(__dirname, 'public', 'home.html')))
         res.end()
     } else if (url === '/about') {
         res.writeHead(200, { 'Content-Type': 'text/html' })
-        res.write(fs.readFileSync('public/about.html'))
+        res.write(fs.readFileSync(path.join(__dirname, 'public', 'about.html')))
         res.end()
     } else if (url === '/contact') {
         res.writeHead(200, { 'Content-Type': 'text/html' })
-        res.write(fs.readFileSync('public/contact.html'))
+        res.write(fs.readFileSync(path.join(__dirname, 'public', 'contact.html')))
         res.end()
     } else {
         res.writeHead(404, { 'Content-Type': 'text/html' })
-        res.write(fs.readFileSync('public/404.html'))
+        res.write(fs.readFileSync(path.join(__dirname, 'public', '404.html')))
         res.end()
     }
 })
